@@ -1,0 +1,29 @@
+name: Build Nintendo 3DS homebrew
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm
+      options: --user 1001
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install citro2d
+        run: dkp-pacman -Sy --noconfirm citro2d
+
+      - name: Build 3DSX
+        run: make -j2
+
+      - name: Upload 3DSX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rhythm4Lane-3DSX
+          path: Rhythm4Lane.3dsx
+          if-no-files-found: error
