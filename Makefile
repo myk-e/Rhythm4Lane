@@ -22,4 +22,4 @@ LDFLAGS := -specs=3dsx.specs -g $(ARCH)
 
 LIBS := -lcitro2d -lcitro3d -lctru -lm
 
-include $(DEVKITPRO)/3ds_rules
+include $(DEVKITARM)/3ds_rules
