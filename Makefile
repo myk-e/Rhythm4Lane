@@ -166,22 +166,22 @@ all: $(build) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@$(MAKE) --no-print-directory -C $(build) -f $(CURDIR)/Makefile
   
 $(build):
-        @mkdir -p $@
+	@mkdir -p $@
 
 ifneq ($(GFXBUILD),$(build))
 $(GFXBUILD):
-        @mkdir -p $@
+    @mkdir -p $@
 endif
 
 ifneq ($(DEPSDIR),$(build))
 $(DEPSDIR):
-        @mkdir -p $@
+    @mkdir -p $@
 endif
 
 #---------------------------------------------------------------------------------
 clean:
-        @echo clean ...
-        @rm -fr $(build) $(Rhythm4Lane).3dsx $(OUTPUT).smdh $(Rhythm4Lane).elf $(GFXBUILD)
+    @echo clean ...
+    @rm -fr $(build) $(Rhythm4Lane).3dsx $(OUTPUT).smdh $(Rhythm4Lane).elf $(GFXBUILD)
 
 #---------------------------------------------------------------------------------
 $(GFXBUILD)/%.t3x        $(build)/%.h        :        %.t3s
