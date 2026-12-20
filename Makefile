@@ -163,8 +163,8 @@ endif
 
 #---------------------------------------------------------------------------------
 all: $(build) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
-        @$(MAKE) --no-print-directory -C $(build) -f $(CURDIR)/Makefile
-
+	@$(MAKE) --no-print-directory -C $(build) -f $(CURDIR)/Makefile
+  
 $(build):
         @mkdir -p $@
 
