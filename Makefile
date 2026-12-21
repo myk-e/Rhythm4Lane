@@ -38,7 +38,7 @@ DATA                :=        data
 INCLUDES        :=        include
 GRAPHICS        :=        gfx
 GFXBUILD        :=        $(build)
-#ROMFS                :=        romfs
+ROMFS := romfs
 #GFXBUILD        :=        $(romfs)/gfx
 
 #---------------------------------------------------------------------------------
