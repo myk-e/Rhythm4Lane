@@ -12,7 +12,7 @@ include $(DEVKITARM)/3ds_rules
 #---------------------------------------------------------------------------------
 # Rhythm4Lane is the name of the output
 # build is the directory where object files & intermediate files will be placed
-# . is a list of directories containing source code
+# source is a list of directories containing source code
 # DATA is a list of directories containing data files
 # INCLUDES is a list of directories containing header files
 # GRAPHICS is a list of directories containing graphics files
@@ -33,7 +33,7 @@ include $(DEVKITARM)/3ds_rules
 #---------------------------------------------------------------------------------
 Rhythm4Lane          :=        $(notdir $(CURDIR))
 build               :=        build
-.                :=        source
+source                :=        source
 DATA                :=        data
 INCLUDES        :=        include
 GRAPHICS        :=        gfx
@@ -77,17 +77,17 @@ ifneq ($(build),$(notdir $(CURDIR)))
 export OUTPUT        :=        $(CURDIR)/$(Rhythm4Lane)
 export TOPDIR        :=        $(CURDIR)
 
-export VPATH        :=        $(foreach dir,$(SOURCES),$(CURDIR)/$(dir)) \
+export VPATH        :=        $(foreach dir,$(source),$(CURDIR)/$(dir)) \
                         $(foreach dir,$(GRAPHICS),$(CURDIR)/$(dir)) \
                         $(foreach dir,$(DATA),$(CURDIR)/$(dir))
 
 export DEPSDIR        :=        $(CURDIR)/$(build)
 
-CFILES                :=        $(foreach dir,$(.),$(notdir $(wildcard $(dir)/*.c)))
-CPPFILES        :=        $(foreach dir,$(.),$(notdir $(wildcard $(dir)/*.cpp)))
-SFILES                :=        $(foreach dir,$(.),$(notdir $(wildcard $(dir)/*.s)))
-PICAFILES        :=        $(foreach dir,$(.),$(notdir $(wildcard $(dir)/*.v.pica)))
-SHLISTFILES        :=        $(foreach dir,$(.),$(notdir $(wildcard $(dir)/*.shlist)))
+CFILES                :=        $(foreach dir,$(source),$(notdir $(wildcard $(dir)/*.c)))
+CPPFILES        :=        $(foreach dir,$(source),$(notdir $(wildcard $(dir)/*.cpp)))
+SFILES                :=        $(foreach dir,$(source),$(notdir $(wildcard $(dir)/*.s)))
+PICAFILES        :=        $(foreach dir,$(source),$(notdir $(wildcard $(dir)/*.v.pica)))
+SHLISTFILES        :=        $(foreach dir,$(source),$(notdir $(wildcard $(dir)/*.shlist)))
 GFXFILES        :=        $(foreach dir,$(GRAPHICS),$(notdir $(wildcard $(dir)/*.t3s)))
 BINFILES        :=        $(foreach dir,$(DATA),$(notdir $(wildcard $(dir)/*.*)))
 
